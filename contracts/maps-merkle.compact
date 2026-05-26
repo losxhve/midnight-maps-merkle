@@ -159,9 +159,9 @@ function merkleHash(left: Bytes<32>, right: Bytes<32>): Bytes<32> {
 export circuit verifyMerkleProof(
     leaf:      Bytes<32>,
     index:     Uint<32>,
-    path:      Bytes<32][10],   // supports trees up to depth 10
+    path:      Bytes<32>[10],   // supports trees up to depth 10
     direction: Uint<8>[10],
-    root:      Bytes<32]
+    root:      Bytes<32>
 ): Uint<8> {
     // Start from the leaf.
     let current: Bytes<32> = leaf;
@@ -300,7 +300,7 @@ export circuit membershipGatedLookup(
     // Merkle proof for membership verification
     leaf:        Bytes<32>,
     index:       Uint<32>,
-    path:        Bytes<32][10],
+    path:        Bytes<32>[10],
     direction:   Uint<8>[10],
     memberRoot:  Bytes<32>,
 
@@ -389,9 +389,9 @@ export circuit membershipGatedLookup(
 export circuit verifyMerkleWithIntermediate(
     leaf:      Bytes<32>,
     index:     Uint<32>,
-    path:      Bytes<32][10],
+    path:      Bytes<32>[10],
     direction: Uint<8>[10],
-    root:      Bytes<32]
+    root:      Bytes<32>
 ): (Bytes<32>, Uint<8>) {
     let current: Bytes<32> = leaf;
 
